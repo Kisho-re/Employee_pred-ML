@@ -1,0 +1,121 @@
+age,department,job_title,years_of_experience,salary
+22,Engineering,Software Engineer,0,621200
+24,Sales,Sales Manager,1,760000
+26,Finance,Accountant,2,586400
+28,Engineering,Developer,3,742800
+30,Operations,Operations Analyst,4,709200
+32,Finance,Financial Analyst,5,885600
+34,Engineering,Data Analyst,6,912000
+36,IT,IT Support Engineer,7,890800
+30,Sales,Sales Executive,8,867200
+32,HR,HR Executive,9,933600
+34,Engineering,Developer,10,1130000
+36,Operations,Operations Analyst,11,1096400
+38,Finance,Financial Analyst,12,1272800
+40,Engineering,Data Analyst,13,1299200
+42,IT,IT Support Engineer,14,1278000
+29,Sales,Sales Executive,0,414400
+23,HR,HR Executive,1,480800
+25,Engineering,Software Engineer,2,757200
+27,Sales,Sales Manager,3,833600
+29,Finance,Accountant,4,660000
+31,Engineering,Data Analyst,5,908800
+33,IT,IT Support Engineer,6,825200
+35,Sales,Sales Executive,7,801600
+37,HR,HR Executive,8,868000
+31,Engineering,Software Engineer,9,1144400
+33,Sales,Sales Manager,10,1220800
+35,Finance,Accountant,11,1047200
+37,Engineering,Developer,12,1266000
+39,Operations,Operations Analyst,13,1232400
+41,Finance,Financial Analyst,14,1408800
+28,HR,HR Executive,0,415200
+30,Engineering,Software Engineer,1,691600
+24,Sales,Sales Manager,2,768000
+26,Finance,Accountant,3,656800
+28,Engineering,Developer,4,813200
+30,Operations,Operations Analyst,5,779600
+32,Finance,Financial Analyst,6,956000
+34,Engineering,Data Analyst,7,982400
+36,IT,IT Support Engineer,8,898800
+38,Sales,Sales Executive,9,875200
+32,Finance,Accountant,10,1044000
+34,Engineering,Developer,11,1200400
+36,Operations,Operations Analyst,12,1166800
+38,Finance,Financial Analyst,13,1343200
+40,Engineering,Data Analyst,14,1369600
+27,IT,IT Support Engineer,0,446000
+29,Sales,Sales Executive,1,484800
+31,HR,HR Executive,2,551200
+25,Engineering,Software Engineer,3,827600
+27,Sales,Sales Manager,4,904000
+29,Finance,Financial Analyst,5,890400
+31,Engineering,Data Analyst,6,916800
+33,IT,IT Support Engineer,7,833200
+35,Sales,Sales Executive,8,872000
+37,HR,HR Executive,9,938400
+39,Engineering,Software Engineer,10,1214800
+33,Sales,Sales Manager,11,1291200
+35,Finance,Accountant,12,1117600
+37,Engineering,Developer,13,1274000
+39,Operations,Operations Analyst,14,1302800
+26,Sales,Sales Executive,0,419200
+28,HR,HR Executive,1,485600
+30,Engineering,Software Engineer,2,762000
+32,Sales,Sales Manager,3,838400
+26,Finance,Accountant,4,664800
+28,Engineering,Developer,5,821200
+30,Operations,Operations Analyst,6,850000
+32,Finance,Financial Analyst,7,1026400
+34,Engineering,Data Analyst,8,1052800
+36,IT,IT Support Engineer,9,969200
+38,Sales,Sales Manager,10,1225600
+40,Finance,Accountant,11,1052000
+34,Engineering,Developer,12,1270800
+36,Operations,Operations Analyst,13,1237200
+38,Finance,Financial Analyst,14,1413600
+25,Engineering,Data Analyst,0,600000
+27,IT,IT Support Engineer,1,516400
+29,Sales,Sales Executive,2,492800
+31,HR,HR Executive,3,559200
+33,Engineering,Software Engineer,4,898000
+27,Operations,Operations Analyst,5,784400
+29,Finance,Financial Analyst,6,960800
+31,Engineering,Data Analyst,7,987200
+33,IT,IT Support Engineer,8,903600
+35,Sales,Sales Executive,9,880000
+37,HR,HR Executive,10,1008800
+39,Engineering,Software Engineer,11,1285200
+41,Sales,Sales Manager,12,1361600
+35,Finance,Accountant,13,1188000
+37,Engineering,Developer,14,1344400
+24,IT,IT Support Engineer,0,450800
+26,Sales,Sales Executive,1,427200
+28,HR,HR Executive,2,556000
+30,Engineering,Software Engineer,3,832400
+32,Sales,Sales Manager,4,908800
+34,Finance,Accountant,5,735200
+28,Engineering,Developer,6,891600
+30,Operations,Operations Analyst,7,858000
+32,Finance,Financial Analyst,8,1096800
+34,Engineering,Data Analyst,9,1123200
+36,Engineering,Software Engineer,10,1219600
+38,Sales,Sales Manager,11,1296000
+40,Finance,Accountant,12,1122400
+42,Engineering,Developer,13,1278800
+36,Operations,Operations Analyst,14,1245200
+23,Finance,Financial Analyst,0,644000
+25,Engineering,Data Analyst,1,670400
+27,IT,IT Support Engineer,2,586800
+29,Sales,Sales Executive,3,563200
+31,HR,HR Executive,4,629600
+33,Engineering,Developer,5,826000
+35,Operations,Operations Analyst,6,854800
+29,Finance,Financial Analyst,7,1031200
+31,Engineering,Data Analyst,8,1057600
+33,IT,IT Support Engineer,9,974000
+35,Sales,Sales Executive,10,950400
+37,HR,HR Executive,11,1016800
+39,Engineering,Software Engineer,12,1293200
+41,Sales,Sales Manager,13,1432000
+43,Finance,Accountant,14,1258400
