@@ -1,1 +1,1 @@
-Place your `employees.csv` here locally. Raw employee data is excluded from Git because it may contain names, email addresses and phone numbers. Module 1 reads the CSV; it does not alter the records.
+`sample_employees.csv` contains 120 fully synthetic employee salary examples, safe to share publicly. The originally uploaded `employees.csv` includes personal information and must remain private. Git ignores other CSV files in this folder.
