@@ -1,9 +1,9 @@
-# Trained model outputs
+# Model artifacts
 
-Module 3 saves three temporary baseline model files here when run:
+Run `python pipeline.py` at the repository root to train and save a new version here:
 
-- `linear_regression.joblib`
-- `decision_tree.joblib`
-- `random_forest.joblib`
+`salary_model_YYYYMMDDTHHMMSSffffffZ_<random>.joblib`
 
-The files are generated locally and excluded from the public GitHub repository. They are not prebuilt downloads. Module 4 will compare their performance and Module 5 will introduce timestamped versioning when new data is provided. Run `python src/model_training.py` to regenerate baseline models.
+Each pipeline execution generates a **new unique model filename**. Previous versions remain intact; the latest version is selected by `src/model_prediction.py` unless `--model` specifies a different version.
+
+For each model, `reports/salary_model_<version>.json` records a small metadata summary. The artifacts are **local outputs**, excluded from GitHub. GitHub contains the scripts required to recreate them. To retain generated models across sessions, run the pipeline in a persistent local environment or upload the artifacts to an appropriate private storage service. Only load models produced by a trusted source, since `joblib.load` can execute code when reading untrusted files.
