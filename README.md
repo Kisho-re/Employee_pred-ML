@@ -43,3 +43,20 @@ python src/data_preprocessing.py data/sample_employees.csv
 ```
 
 Module 2 removes duplicate rows and invalid salary targets, validates feature columns, converts numeric fields, creates an `experience_level` category, and prints basic EDA summaries. Missing feature values are left for the scikit-learn imputer. The transformer returned by `build_preprocessor()` is **unfitted** and must only be fitted on training data in Module 3, preventing leakage. On the public synthetic sample, all 120 rows remain, there are 5 predictive features, and mean annual salary is INR 928,080. Tests cover missing data, duplicates, invalid salaries, and nonexistent CSV paths. No trained model exists yet.
+
+## Module 2 — EDA graphs
+
+The four committed image files under [`reports/images/`](reports/images/) are generated from the **synthetic** 120-row sample dataset. You can view them directly on GitHub:
+
+- ![Salary distribution](reports/images/salary_distribution.svg)
+- ![Average salary by department](reports/images/salary_by_department.svg)
+- ![Experience versus salary](reports/images/experience_vs_salary.svg)
+- ![Correlation heatmap](reports/images/correlation_heatmap.svg)
+
+Regenerate the images locally using the provided Python script (it uses matplotlib):
+
+```bash
+python src/eda_visualizations.py data/sample_employees.csv
+```
+
+Charts are descriptive only, not model evaluation. Existing Module 2 cleaning and preprocessing logic remains unchanged.
