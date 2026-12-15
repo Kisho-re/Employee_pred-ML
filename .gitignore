@@ -11,3 +11,6 @@ data/*.csv
 # Generated model artifacts
 models/*.joblib
 models/*.pkl
+
+# Private model training run metadata
+reports/salary_model_*.json
