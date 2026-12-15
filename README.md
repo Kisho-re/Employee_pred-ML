@@ -10,9 +10,9 @@ An entry-level, five-module machine learning project using employee salary data.
 | 2 | Cleaning, EDA and feature engineering | 25% | Complete — local CMD checks passed |
 | 3 | Model training | 20% | Complete — local command-line checks passed |
 | 4 | Evaluation and hyperparameter tuning | 25% | Complete — locally validated and committed |
-| 5 | Prediction and versioned retraining pipeline | 15% | Pending |
+| 5 | Prediction and versioned retraining pipeline | 15% | Complete — validated and committed |
 
-**Project completion: 85%.**
+**Project completion: 100% (five modules implemented and validated).**
 
 ## Folder layout
 
@@ -20,6 +20,8 @@ An entry-level, five-module machine learning project using employee salary data.
 - `src/data_preprocessing.py` — Module 2: cleans salary data, generates experience bands, and provides an unfitted preprocessing transformer.
 - `src/model_training.py` — Module 3: trains Linear Regression, Decision Tree and Random Forest on an 80/20 split.
 - `src/model_evaluation.py` — Module 4: five-fold CV, GridSearchCV and held-out evaluation.
+- `src/model_prediction.py` — Module 5: estimate salary from employee fields.
+- `pipeline.py` — Module 5: one-command retraining with model versioning.
 - `data/` — public synthetic sample CSV; original employee CSV stays private.
 - `models/` — versioned model output (created during later modules).
 - `requirements.txt` — Python dependencies.
@@ -101,3 +103,31 @@ python src/model_evaluation.py data/sample_employees.csv
 The best training-CV model was **Linear Regression** (fit_intercept=False). Its held-out metrics: **MAE ₹17,174.70; RMSE ₹20,614.68; R² 0.9950**. No model showed a reduction in CV MAE from the small tuning search. Results only describe **synthetically generated salaries**, and cannot be used to claim real-world salary prediction performance.
 
 Local tests passed for the 120-record sample, saved-model reload and predictions, missing CSV, invalid salaries, and insufficient valid records. Module 5 will add prediction interfaces, automatic retraining and versioned model filenames.
+
+## Module 5 — Prediction and automatic retraining
+
+**Retrain with the full current CSV:**
+
+```bash
+python pipeline.py
+```
+
+Or use another CSV (with the required columns `age`, `department`, `job_title`, `years_of_experience`, and numeric annual-INR `salary`):
+
+```bash
+python pipeline.py data/updated_employees.csv
+```
+
+Each invocation loads the dataset, cleans it, runs the Module 4 5-fold cross-validation and tuning procedure, selects the best estimator **without selecting on held-out test data**, then refits that estimator on *all* validated records for future prediction. Every run creates a **new** timestamp-and-random-suffix artifact at `models/salary_model_<version>.joblib` and a matching `reports/salary_model_<version>.json` with row count, dataset SHA-256, chosen model name, and held-out evaluation metrics. Previously saved files are not overwritten. It does not monitor files continuously; rerun the command after adding records.
+
+**Make a prediction using the most recent saved version:**
+
+```bash
+python src/model_prediction.py --age 29 --department Engineering --job-title "Data Analyst" --experience 5
+```
+
+Choose an older version if needed with `--model models/salary_model_<version>.joblib`. These predictions are **annual INR estimates**.
+
+**Module 5 local validation:** The first pipeline run trained and saved a model on 120 synthetic rows. A second run created a second distinct model file; adding a new record to the CSV and running again trained on 121 records and saved a third version without overwriting either earlier version. Reloading a model and predicting for a 29-year-old Engineering Data Analyst with 5 years' experience returned an illustrative annual salary of approximately **₹8,76,592**. Missing CSV, missing model and invalid age tests failed gracefully. No Pytest was used.
+
+**Important limitations:** All numbers reflect a deliberately synthetic dataset; do not use the model for real compensation decisions. The public GitHub repository stores *source code*, not the generated `.joblib` model binaries. Those are created in the execution environment where `pipeline.py` is run. GitHub alone does not automatically execute this pipeline, train new models, or permanently store execution-environment artifacts. Do not publish original employee personal information. Mixed currency salary strings need to be converted to one unit before training.
