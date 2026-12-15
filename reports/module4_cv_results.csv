@@ -1,0 +1,4 @@
+model,baseline_cv_mae,tuned_cv_mae,best_parameters
+linear_regression,17944.29,17944.29,"{'regressor__fit_intercept': False}"
+decision_tree,64385.05,64385.05,"{'regressor__max_depth': None, 'regressor__min_samples_leaf': 1}"
+random_forest,61681.3,61681.3,"{'regressor__max_depth': None, 'regressor__min_samples_leaf': 1}"
