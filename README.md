@@ -8,16 +8,17 @@ An entry-level, five-module machine learning project using employee salary data.
 | --- | --- | ---: | --- |
 | 1 | Data ingestion and validation | 15% | Complete — validated locally |
 | 2 | Cleaning, EDA and feature engineering | 25% | Complete — local CMD checks passed |
-| 3 | Model training | 20% | Pending |
+| 3 | Model training | 20% | Complete — local command-line checks passed |
 | 4 | Evaluation and hyperparameter tuning | 25% | Pending |
 | 5 | Prediction and versioned retraining pipeline | 15% | Pending |
 
-**Project completion: 40%.**
+**Project completion: 60%.**
 
 ## Folder layout
 
 - `src/data_ingestion.py` — Module 1: loads and inspects a CSV.
 - `src/data_preprocessing.py` — Module 2: cleans salary data, generates experience bands, and provides an unfitted preprocessing transformer.
+- `src/model_training.py` — Module 3: trains Linear Regression, Decision Tree and Random Forest on an 80/20 split.
 - `data/` — public synthetic sample CSV; original employee CSV stays private.
 - `models/` — versioned model output (created during later modules).
 - `requirements.txt` — Python dependencies.
@@ -60,3 +61,17 @@ python src/eda_visualizations.py data/sample_employees.csv
 ```
 
 Charts are descriptive only, not model evaluation. Existing Module 2 cleaning and preprocessing logic remains unchanged.
+
+## Module 3 — Train regression models
+
+Run the following after installing `requirements.txt`:
+
+```bash
+python src/model_training.py data/sample_employees.csv
+```
+
+This trains three baseline estimators: Linear Regression, Decision Tree Regressor, and Random Forest Regressor. The preprocessing pipeline is fitted **only on the training split**. With the 120-record synthetic CSV, the split is **96 training / 24 held-out test rows**, using `random_state=42`. It writes `linear_regression.joblib`, `decision_tree.joblib`, and `random_forest.joblib` to the `models/` folder. These generated binary files stay local and are excluded from GitHub by `.gitignore`.
+
+The module verifies a finite sample prediction but does **not** rank models using test data. Module 4 will provide evaluation metrics and tuning. Module 5 will implement automatic retraining and versioned model filenames. Running Module 3 again currently overwrites these temporary baseline model files.
+
+Locally checked: three models trained and reloaded from saved files; error handling passed for missing dataset, too few valid records and invalid salary values. The synthetic dataset provides no evidence of real-world predictive performance.
