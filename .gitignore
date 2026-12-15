@@ -1,0 +1,12 @@
+# Environment, caches and editor files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.vscode/
+# Employee records may contain personally identifiable information
+data/*.csv
+# Generated model artifacts
+models/*.joblib
+models/*.pkl
