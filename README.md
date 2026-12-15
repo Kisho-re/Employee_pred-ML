@@ -7,16 +7,17 @@ An entry-level, five-module machine learning project using employee salary data.
 | Module | Scope | Weight | Status |
 | --- | --- | ---: | --- |
 | 1 | Data ingestion and validation | 15% | Complete — validated locally |
-| 2 | Cleaning, EDA and feature engineering | 25% | Pending |
+| 2 | Cleaning, EDA and feature engineering | 25% | Complete — local CMD checks passed |
 | 3 | Model training | 20% | Pending |
 | 4 | Evaluation and hyperparameter tuning | 25% | Pending |
 | 5 | Prediction and versioned retraining pipeline | 15% | Pending |
 
-**Project completion: 15%.**
+**Project completion: 40%.**
 
 ## Folder layout
 
 - `src/data_ingestion.py` — Module 1: loads and inspects a CSV.
+- `src/data_preprocessing.py` — Module 2: cleans salary data, generates experience bands, and provides an unfitted preprocessing transformer.
 - `data/` — public synthetic sample CSV; original employee CSV stays private.
 - `models/` — versioned model output (created during later modules).
 - `requirements.txt` — Python dependencies.
@@ -29,8 +30,16 @@ python -m pip install -r requirements.txt
 python src/data_ingestion.py data/sample_employees.csv
 ```
 
-The supplied sample has only 31 rows and mixed salary formats (INR, USD, LPA). It is suitable for exercising ingestion but not for making reliable salary predictions. Conversion, validation and train/test splitting will be handled in later modules. Do not upload the original employee CSV to a public repository.
+The original privately provided CSV has 31 rows and mixed salary formats (INR, USD, LPA). The public 120-row synthetic sample uses plain numeric annual INR salaries. Module 2 does not convert between currencies: nonnumeric salary entries are removed, so datasets containing mixed currencies must be standardized before training. Train/test splitting will happen in Module 3. Do not upload original employee records to this public repository.
 
 ## Sample dataset
 
 `data/sample_employees.csv` includes 120 **synthetic** records with `age`, `department`, `job_title`, `years_of_experience` and `salary` (annual INR). These are invented examples, not observations from the uploaded employee dataset. To inspect a private dataset, pass its path explicitly: `python src/data_ingestion.py data/employees.csv`. The original CSV with names, email addresses and phone numbers must not be pushed publicly. Results from synthetic data do not establish real-world salary prediction accuracy.
+
+## Run Module 2
+
+```bash
+python src/data_preprocessing.py data/sample_employees.csv
+```
+
+Module 2 removes duplicate rows and invalid salary targets, validates feature columns, converts numeric fields, creates an `experience_level` category, and prints basic EDA summaries. Missing feature values are left for the scikit-learn imputer. The transformer returned by `build_preprocessor()` is **unfitted** and must only be fitted on training data in Module 3, preventing leakage. On the public synthetic sample, all 120 rows remain, there are 5 predictive features, and mean annual salary is INR 928,080. Tests cover missing data, duplicates, invalid salaries, and nonexistent CSV paths. No trained model exists yet.
