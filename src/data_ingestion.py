@@ -4,7 +4,7 @@ import argparse
 import pandas as pd
 
 REQUIRED_COLUMNS = {"age", "department", "job_title", "salary"}
-DEFAULT_DATASET = Path(__file__).resolve().parents[1] / "data" / "employees.csv"
+DEFAULT_DATASET = Path(__file__).resolve().parents[1] / "data" / "sample_employees.csv"
 
 
 def load_data(path=DEFAULT_DATASET):
